@@ -5,7 +5,7 @@ import (
 	"go-learn-api/utils"
 	"net/http"
 	"sync"
-
+"fmt"
 	"github.com/gin-gonic/gin"
 )
 
@@ -39,7 +39,8 @@ func Register(c *gin.Context) {
 			return
 		}
 	}
-
+	fmt.Println("*****************************")
+	fmt.Println(users)
 	userIDSeq++
 	user := model.User{
 		ID:       userIDSeq,
@@ -58,11 +59,16 @@ func Register(c *gin.Context) {
 // POST /api/v1/auth/login
 func Login(c *gin.Context) {
 	var req model.LoginRequest
+	fmt.Println("*************req****************")
+	fmt.Println(req)
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, model.Error(400, "参数错误: "+err.Error()))
 		return
 	}
-
+	fmt.Println(req.Username)
+	fmt.Println(req.Password)
+	fmt.Println(users)
+	fmt.Println("*************req end****************")
 	userMu.RLock()
 	defer userMu.RUnlock()
 

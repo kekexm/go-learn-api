@@ -2,8 +2,8 @@ package utils
 
 import (
 	"go-learn-api/config"
+	"fmt"
 	"time"
-
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -26,7 +26,9 @@ func GenerateToken(userID int, username string) (string, error) {
 			Issuer:    config.JWTIssuer,
 		},
 	}
-
+	fmt.Println(config.JWTSecret)
+	fmt.Println("========================================")
+	fmt.Println(claims)
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	return token.SignedString([]byte(config.JWTSecret))
 }
